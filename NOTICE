@@ -1,0 +1,25 @@
+XInputPS5 (Xbox USB / Bluetooth / Web Connect Edition)
+Licensed under the GNU General Public License v3.0 (see LICENSE).
+
+This repository incorporates Bluetooth host, pairing, USB HCI sharing,
+BLE SMP crypto, and controller profile modules under src/bt/ from:
+
+  - ps5-wireless-pads (https://github.com/AngelLopezTorres/ps5-wireless-pads),
+    GPL-3.0-or-later
+  - PadBridge PS5 (https://github.com/X-F1REBALL-X/PadBridge-PS5),
+    GPL-3.0-or-later
+  - AnyPad-PS5 by sinfiltros, GPL-3.0-or-later
+
+Modifications made in this repository:
+  - Routed Bluetooth logs into XInputPS5's debug ring buffer, klog, and
+    optional file log (src/bt/bt_log.c).
+  - Added discovery-only scanning (BLE ADV_IND/SCAN_RSP + Classic EIR) and
+    explicit per-device Connect/Disconnect APIs (host_scan_start,
+    host_scan_stop, host_found_get, host_connect_found, host_disconnect_slot,
+    host_bd_addr) in src/bt/host.h, src/bt/host_int.h, src/bt/host.c, and
+    src/bt/le.c.
+  - Added startup PS5 notification debug messages, USB scan tracking, and an
+    embedded HTTP web app on port 8080 for one-click controller connection.
+
+Upstream AnyController credits (BallerIsLeet/AnyController) and original
+Xbox One model 1537 USB/GIP notes remain in README.md.
